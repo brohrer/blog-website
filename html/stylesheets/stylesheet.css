@@ -4,7 +4,9 @@
   font-weight: 400;
   font-style: normal;
   size-adjust: 130%;
-  descent-override: 0%;
+  ascent-override: 80%;
+  descent-override: 20%;
+  line-gap-override: 0%;
   font-display: swap;
 }
 
@@ -14,7 +16,9 @@
   font-weight: 700;
   font-style: normal;
   size-adjust: 130%;
-  descent-override: 0%;
+  ascent-override: 80%;
+  descent-override: 20%;
+  line-gap-override: 0%;
   font-display: swap;
 }
 
@@ -24,7 +28,9 @@
   font-weight: 100;
   font-style: normal;
   size-adjust: 130%;
-  descent-override: 0%;
+  ascent-override: 80%;
+  descent-override: 20%;
+  line-gap-override: 0%;
   font-display: swap;
 }
 
@@ -34,7 +40,9 @@
   font-weight: 400;
   font-style: italic;
   size-adjust: 130%;
-  descent-override: 0%;
+  ascent-override: 80%;
+  descent-override: 20%;
+  line-gap-override: 0%;
   font-display: swap;
 }
 
@@ -44,7 +52,9 @@
   font-weight: 700;
   font-style: italic;
   size-adjust: 130%;
-  descent-override: 0%;
+  ascent-override: 80%;
+  descent-override: 20%;
+  line-gap-override: 0%;
   font-display: swap;
 }
 
@@ -54,7 +64,9 @@
   font-weight: 100;
   font-style: italic;
   size-adjust: 130%;
-  descent-override: 0%;
+  ascent-override: 80%;
+  descent-override: 20%;
+  line-gap-override: 0%;
   font-display: swap;
 }
 
@@ -64,7 +76,9 @@
   font-style: 400;
   font-weight: 0 100;
   size-adjust: 130%;
-  descent-override: 0%;
+  ascent-override: 80%;
+  descent-override: 20%;
+  line-gap-override: 0%;
   font-display: swap;
 }
 
@@ -136,6 +150,7 @@ h1, h2, h3, h4, h5, h6 {
   font-family: 'LocalInterest','Lato', 'Lucida Grande', 'Calibri', Helvetica, Arial, sans-serif;
   letter-spacing: 7%;
   font-stretch: 130%;
+  descent-override: 0%;
 }
 
 h1 {
