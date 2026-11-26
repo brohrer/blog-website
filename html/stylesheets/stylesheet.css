@@ -259,10 +259,10 @@ pre {
   overflow: auto;
 }
 
-code {
+/*code {
   padding: 3px;
   margin: 10px;
-}
+}*/
 
 pre code {
   display: block;
