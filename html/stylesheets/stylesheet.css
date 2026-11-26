@@ -14,6 +14,8 @@
   src: url("/fonts/LocalInterest-Bold.woff2")  format("woff2");
   font-weight: 700;
   font-style: normal;
+  font-width: 130%;
+  size-adjust: 150%;
   font-display: swap;
 }
 
@@ -22,6 +24,8 @@
   src: url("/fonts/LocalInterest-Thin.woff2")  format("woff2");
   font-weight: 100;
   font-style: normal;
+  font-width: 130%;
+  size-adjust: 150%;
   font-display: swap;
 }
 
@@ -30,6 +34,8 @@
   src: url("/fonts/LocalInterest-Slant.woff2")  format("woff2");
   font-weight: 400;
   font-style: italic;
+  font-width: 130%;
+  size-adjust: 150%;
   font-display: swap;
 }
 
@@ -38,6 +44,8 @@
   src: url("/fonts/LocalInterest-BoldSlant.woff2")  format("woff2");
   font-weight: 700;
   font-style: italic;
+  font-width: 130%;
+  size-adjust: 150%;
   font-display: swap;
 }
 
@@ -46,6 +54,8 @@
   src: url("/fonts/LocalInterest-ThinSlant.woff2")  format("woff2");
   font-weight: 100;
   font-style: italic;
+  font-width: 130%;
+  size-adjust: 150%;
   font-display: swap;
 }
 
