@@ -1,19 +1,8 @@
-/*******************************************************************************
-Slate Theme for GitHub Pages
-by Jason Costello, @jsncostello
-modified slightly by Brandon Rohrer
-*******************************************************************************/
-
-/*@import url(github-light.css);*/
-
 @font-face {
   font-family: "LocalInterest";
   src: url("/fonts/LocalInterest-Regular.woff2")  format("woff2");
   font-weight: 400;
   font-style: normal;
-  size-adjust: 160%;
-  font-width: 130%;
-  descent-override: 0%;
   font-display: swap;
 }
 
@@ -22,9 +11,6 @@ modified slightly by Brandon Rohrer
   src: url("/fonts/LocalInterest-Bold.woff2")  format("woff2");
   font-weight: 700;
   font-style: normal;
-  size-adjust: 160%;
-  font-width: 130%;
-  descent-override: 0%;
   font-display: swap;
 }
 
@@ -33,9 +19,6 @@ modified slightly by Brandon Rohrer
   src: url("/fonts/LocalInterest-Thin.woff2")  format("woff2");
   font-weight: 100;
   font-style: normal;
-  size-adjust: 150%;
-  font-width: 130%;
-  descent-override: 0%;
   font-display: swap;
 }
 
@@ -44,9 +27,6 @@ modified slightly by Brandon Rohrer
   src: url("/fonts/LocalInterest-Slant.woff2")  format("woff2");
   font-weight: 400;
   font-style: italic;
-  size-adjust: 160%;
-  font-width: 130%;
-  descent-override: 0%;
   font-display: swap;
 }
 
@@ -55,9 +35,6 @@ modified slightly by Brandon Rohrer
   src: url("/fonts/LocalInterest-BoldSlant.woff2")  format("woff2");
   font-weight: 700;
   font-style: italic;
-  size-adjust: 160%;
-  font-width: 130%;
-  descent-override: 0%;
   font-display: swap;
 }
 
@@ -66,9 +43,6 @@ modified slightly by Brandon Rohrer
   src: url("/fonts/LocalInterest-ThinSlant.woff2")  format("woff2");
   font-weight: 100;
   font-style: italic;
-  size-adjust: 160%;
-  font-width: 130%;
-  descent-override: 0%;
   font-display: swap;
 }
 
@@ -77,19 +51,10 @@ modified slightly by Brandon Rohrer
   src: url("/fonts/LocalInterestVF.woff2") format("woff2");
   font-style: 400;
   font-weight: 0 100;
-  size-adjust: 160%;
-  font-width: 130%;
-  descent-override: 0%;
   font-display: swap;
 }
 
 @import url("https://fonts.googleapis.com/css2?family=Lato&display=swap");
-
-/*@font-face {
-    font-family: "Lato";
-    src: local("fonts/Lato-Regular.ttf")
-    format("truetype")
-}*/
 
 /*******************************************************************************
 MeyerWeb Reset
@@ -145,7 +110,10 @@ body {
   background: #212e53;
   font-size: 16px;
   font-family: 'LocalInterest', 'Myriad Pro', Calibri, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
+  /*font-width: 50%;
+  font-width: 130%;
+  descent-override: 0%;
+  line-height: 1.5; */
   -webkit-font-smoothing: antialiased;
 }
 
@@ -154,39 +122,34 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   color: #212e53;
   font-family: 'LocalInterest','Lato', 'Lucida Grande', 'Calibri', Helvetica, Arial, sans-serif;
-  letter-spacing: -1px;
+  /*descent-override: 0%;*/
+  letter-spacing: 1px;
 }
 
 h1 {
   font-size: 36px;
   font-weight: 700;
-  letter-spacing: 1px;
 }
 
 h2 {
   padding-bottom: 10px;
   font-size: 32px;
-  letter-spacing: 1px;
 }
 
 h3 {
   font-size: 24px;
-  letter-spacing: 1px;
 }
 
 h4 {
   font-size: 21px;
-  letter-spacing: 1px;
 }
 
 h5 {
   font-size: 18px;
-  letter-spacing: 1px;
 }
 
 h6 {
   font-size: 16px;
-  letter-spacing: 1px;
 }
 
 p {
@@ -222,8 +185,6 @@ a:hover, a:focus {
 
 footer a {
   color: #fdf1e2;
-  /*font-weight: 700;
-  text-decoration: none;*/
 }
 
 em {
