@@ -110,10 +110,10 @@ body {
   background: #212e53;
   font-size: 16px;
   font-family: 'LocalInterest', 'Myriad Pro', Calibri, Helvetica, Arial, sans-serif;
-  letter-spacing: 130%;
+  letter-spacing: 20%;
   font-width: 130%;
   line-height: 1.5;
-  descent-override: 0%;
+  /* descent-override: 0%; */
   -webkit-font-smoothing: antialiased;
 }
 
@@ -123,7 +123,7 @@ h1, h2, h3, h4, h5, h6 {
   color: #212e53;
   font-family: 'LocalInterest','Lato', 'Lucida Grande', 'Calibri', Helvetica, Arial, sans-serif;
   /*descent-override: 0%;*/
-  letter-spacing: 1px;
+  letter-spacing: 20%;
 }
 
 h1 {
