@@ -12,6 +12,8 @@ modified slightly by Brandon Rohrer
   font-weight: 400;
   font-style: normal;
   size-adjust: 160%;
+  font-width: 130%;
+  descent-override: 0%;
   font-display: swap;
 }
 
@@ -21,6 +23,8 @@ modified slightly by Brandon Rohrer
   font-weight: 700;
   font-style: normal;
   size-adjust: 160%;
+  font-width: 130%;
+  descent-override: 0%;
   font-display: swap;
 }
 
@@ -29,7 +33,9 @@ modified slightly by Brandon Rohrer
   src: url("/fonts/LocalInterest-Thin.woff2")  format("woff2");
   font-weight: 100;
   font-style: normal;
-  size-adjust: 160%;
+  size-adjust: 150%;
+  font-width: 130%;
+  descent-override: 0%;
   font-display: swap;
 }
 
@@ -39,6 +45,8 @@ modified slightly by Brandon Rohrer
   font-weight: 400;
   font-style: italic;
   size-adjust: 160%;
+  font-width: 130%;
+  descent-override: 0%;
   font-display: swap;
 }
 
@@ -48,6 +56,8 @@ modified slightly by Brandon Rohrer
   font-weight: 700;
   font-style: italic;
   size-adjust: 160%;
+  font-width: 130%;
+  descent-override: 0%;
   font-display: swap;
 }
 
@@ -57,6 +67,8 @@ modified slightly by Brandon Rohrer
   font-weight: 100;
   font-style: italic;
   size-adjust: 160%;
+  font-width: 130%;
+  descent-override: 0%;
   font-display: swap;
 }
 
@@ -66,6 +78,8 @@ modified slightly by Brandon Rohrer
   font-style: 400;
   font-weight: 0 100;
   size-adjust: 160%;
+  font-width: 130%;
+  descent-override: 0%;
   font-display: swap;
 }
 
