@@ -7,51 +7,57 @@ modified slightly by Brandon Rohrer
 /*@import url(github-light.css);*/
 
 @font-face {
-    font-family: "LocalInterest";
-    src: url("/fonts/LocalInterest-Regular.woff2")  format("woff2");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
+  font-family: "LocalInterest";
+  src: url("/fonts/LocalInterest-Regular.woff2")  format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  size-adjust: 160%;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: "LocalInterest";
-    src: url("/fonts/LocalInterest-Bold.woff2")  format("woff2");
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
+  font-family: "LocalInterest";
+  src: url("/fonts/LocalInterest-Bold.woff2")  format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  size-adjust: 160%;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: "LocalInterest";
-    src: url("/fonts/LocalInterest-Thin.woff2")  format("woff2");
-    font-weight: 100;
-    font-style: normal;
-    font-display: swap;
+  font-family: "LocalInterest";
+  src: url("/fonts/LocalInterest-Thin.woff2")  format("woff2");
+  font-weight: 100;
+  font-style: normal;
+  size-adjust: 160%;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: "LocalInterest";
-    src: url("/fonts/LocalInterest-Slant.woff2")  format("woff2");
-    font-weight: 400;
-    font-style: italic;
-    font-display: swap;
+  font-family: "LocalInterest";
+  src: url("/fonts/LocalInterest-Slant.woff2")  format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  size-adjust: 160%;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: "LocalInterest";
-    src: url("/fonts/LocalInterest-BoldSlant.woff2")  format("woff2");
-    font-weight: 700;
-    font-style: italic;
-    font-display: swap;
+  font-family: "LocalInterest";
+  src: url("/fonts/LocalInterest-BoldSlant.woff2")  format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  size-adjust: 160%;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: "LocalInterest";
-    src: url("/fonts/LocalInterest-ThinSlant.woff2")  format("woff2");
-    font-weight: 100;
-    font-style: italic;
-    font-display: swap;
+  font-family: "LocalInterest";
+  src: url("/fonts/LocalInterest-ThinSlant.woff2")  format("woff2");
+  font-weight: 100;
+  font-style: italic;
+  size-adjust: 160%;
+  font-display: swap;
 }
 
 @font-face {
@@ -59,6 +65,7 @@ modified slightly by Brandon Rohrer
   src: url("/fonts/LocalInterestVF.woff2") format("woff2");
   font-style: 400;
   font-weight: 0 100;
+  size-adjust: 160%;
   font-display: swap;
 }
 
