@@ -54,6 +54,9 @@
   src: url("/fonts/LocalInterestVF.woff2") format("woff2");
   font-style: 400;
   font-weight: 0 100;
+  font-width: 130%;
+  size-adjust: 150%;
+  /* descent-override: 0%; */
   font-display: swap;
 }
 
