@@ -6,12 +6,68 @@ modified slightly by Brandon Rohrer
 
 /*@import url(github-light.css);*/
 
-@import url('https://fonts.googleapis.com/css2?family=Lato&display=swap');
+@font-face {
+    font-family: "LocalInterest";
+    src: url("/fonts/LocalInterest-Regular.woff2")  format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "LocalInterest";
+    src: url("/fonts/LocalInterest-Bold.woff2")  format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "LocalInterest";
+    src: url("/fonts/LocalInterest-Thin.woff2")  format("woff2");
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "LocalInterest";
+    src: url("/fonts/LocalInterest-Slant.woff2")  format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "LocalInterest";
+    src: url("/fonts/LocalInterest-BoldSlant.woff2")  format("woff2");
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "LocalInterest";
+    src: url("/fonts/LocalInterest-ThinSlant.woff2")  format("woff2");
+    font-weight: 100;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+  font-family: "LocalInterest";
+  src: url("/fonts/LocalInterestVF.woff2") format("woff2");
+  font-style: 400;
+  font-weight: 0 100;
+  font-display: swap;
+}
+
+@import url("https://fonts.googleapis.com/css2?family=Lato&display=swap");
 
 /*@font-face {
-    font-family: 'Lato';
-    src: local('fonts/Lato-Regular.ttf')
-    format('truetype')
+    font-family: "Lato";
+    src: local("fonts/Lato-Regular.ttf")
+    format("truetype")
 }*/
 
 /*******************************************************************************
@@ -67,7 +123,7 @@ body {
   color: #212e53;
   background: #212e53;
   font-size: 16px;
-  font-family: 'Myriad Pro', Calibri, Helvetica, Arial, sans-serif;
+  font-family: 'LocalInterest', 'Myriad Pro', Calibri, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -76,7 +132,7 @@ h1, h2, h3, h4, h5, h6 {
   margin: 10px 0;
   font-weight: 700;
   color: #212e53;
-  font-family: 'Lato', 'Lucida Grande', 'Calibri', Helvetica, Arial, sans-serif;
+  font-family: 'LocalInterest','Lato', 'Lucida Grande', 'Calibri', Helvetica, Arial, sans-serif;
   letter-spacing: -1px;
 }
 
@@ -305,7 +361,7 @@ table {
  }
 
 th {
-  font-family: 'Lucida Grande', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: 'Local_interest', 'Lucida Grande', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   padding: 10px;
   border: 1px solid;
   background: #212e53;
