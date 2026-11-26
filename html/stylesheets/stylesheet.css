@@ -1,12 +1,9 @@
 @font-face {
   font-family: "LocalInterest";
-  src: local("LocalInterest"), url("/fonts/LocalInterest-Regular.woff2")  format("woff2");
+  src: url("/fonts/LocalInterest-Regular.woff2")  format("woff2");
   font-weight: 400;
   font-style: normal;
   size-adjust: 130%;
-  ascent-override: 90%;
-  descent-override: 10%;
-  line-gap-override: 0%;
   font-display: swap;
 }
 
@@ -121,7 +118,7 @@ body {
   font-size: 16px;
   font-family: 'LocalInterest', 'Myriad Pro', Calibri, Helvetica, Arial, sans-serif;
   letter-spacing: 7%;
-  font-stretch: 130%;
+  /*font-stretch: 130%;*/
   -webkit-font-smoothing: antialiased;
 }
 
@@ -131,7 +128,7 @@ h1, h2, h3, h4, h5, h6 {
   color: #212e53;
   font-family: 'LocalInterest','Lato', 'Lucida Grande', 'Calibri', Helvetica, Arial, sans-serif;
   letter-spacing: 7%;
-  font-stretch: 130%;
+  /*font-stretch: 130%;*/
 }
 
 h1 {

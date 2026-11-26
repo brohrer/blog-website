@@ -2,7 +2,7 @@
 <html>
 
   <script type="text/javascript">var blog_title = "Version 62t: Combining models with different tokenizers";</script>
-  <script type="text/javascript">var publication_date = "November 22, 2026";</script>
+  <script type="text/javascript">var publication_date = "November 25, 2026";</script>
   <head>
     <link rel="icon" href="images/ml_logo.png">
     <meta charset='utf-8'>
@@ -174,7 +174,19 @@ set results in component models with higher precision.
 (Tentatively, there also appears to be a little bit more structure
 to the &alpha;, &beta;, and error threshold parameters, but it's still
 early to say whether the patterns there will settle into something
-stable.
+stable.)
+</p>
+
+<h2><a id="Combining-models-with-different-alphabet-sizes"></a><a href="#Combining-models-with-different-alphabet-sizes">Combining models with different alphabet sizes</a></h2>
+
+<p>
+The strong collection of performance numbers, especially precision,
+across the combined forward/backward models at so many different vocabulary
+sizes suggests that there is a big performance jump to be had if I can
+combine models that use tokenizers with different vocabularies. In order
+to do this, I need to reduce them to a shared representation of the text.
+I need each model to flag its detected errors based on their character
+locations within the text, rather than the token number.
 </p>
 
 <h2><a id="Visualizing-a-model's-results-in-the-text"></a><a href="#Visualizing-a-model's-results-in-the-text">Visualizing a model's results in the text</a></h2>
