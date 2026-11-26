@@ -110,10 +110,10 @@ body {
   background: #212e53;
   font-size: 16px;
   font-family: 'LocalInterest', 'Myriad Pro', Calibri, Helvetica, Arial, sans-serif;
-  /*font-width: 50%;
+  letter-spacing: 130%;
   font-width: 130%;
+  line-height: 1.5;
   descent-override: 0%;
-  line-height: 1.5; */
   -webkit-font-smoothing: antialiased;
 }
 
