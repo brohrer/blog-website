@@ -67,6 +67,33 @@ to do this, I need to reduce them to a shared representation of the text.
 I need each model to flag its detected errors based on their character
 locations within the text, rather than the token number.
 
+After making this change to the innards of the proofreader (and writing
+some tests to catch all my bugs), I was able to verify that the results
+in the previous tables are unchanged. This made the combination of
+models with different alphabet size tokenizers straightforward.
+I started with the smallest and worked up, adding one at a time.
+
+| version | alphabet sizes | overall |
+| -------- | -------- | -------- |
+| &nbsp; &nbsp; **062**<br>precision<br>  recall<br>  f-score | 200, 500 | <br>0.52<br>0.23<br>**0.29** |
+| &nbsp; &nbsp; **063**<br>precision<br>  recall<br>  f-score | 200, 500, 1k | <br>0.48<br>0.33<br>**0.37** |
+| &nbsp; &nbsp; **064**<br>precision<br>  recall<br>  f-score | 200, 500, 1k, 2k | <br>0.49<br>0.42<br>**0.44** |
+| &nbsp; &nbsp; **065**<br>precision<br>  recall<br>  f-score | 200, 500, 1k, 2k, 5k | <br>0.49<br>0.47<br>**0.48** |
+| &nbsp; &nbsp; **066**<br>precision<br>  recall<br>  f-score | 200, 500, 1k, 2k, 5k, 10k | <br>0.50<br>0.52<br>**0.52** |
+| &nbsp; &nbsp; **067**<br>precision<br>  recall<br>  f-score | 200, 500, 1k, 2k, 5k, 10k, 20k | <br>0.40<br>0.59<br>**0.51** |
+
+As expected, precision acted roughly as a ceiling. I added in the models
+with the lowest precision last (20k alphabet), and they predictably
+drug the overall precision down with them. Recall, however, only continued
+to climb. Adding each new model pair bumped recall appreciably, suggesting
+that each model helps catch blind spots in the others.
+
+It's also worth celebrating that, for the first time here, we've achieved
+an F-score over one-half! While there is still a way to go, I'm comfortable
+declaring that this approach has moved from "quirky idea" staus to
+"clunky prototype".
+
+## Combining other tokenizers
 
 
 ## Visualizing a model's results in the text
@@ -78,8 +105,6 @@ https://en.wikipedia.org/wiki/ANSI_escape_code
 
 
 exploring false positives and negatives
-
-## Combining models with different dictionary sizes
 
 
 
@@ -93,11 +118,21 @@ or a false positive.
 
 new text
 
+## Mapping other tokenizers back on to original character positions
+
+## Combining other tokenizers
+
+## UI and explicit feedback
 
 ## Learning from explicit labels
 
 ## Ongoing learning
 
+## programmatic model ensembling
+
+Agglomeration of all eligible models (prec > 0.48)
+
+Ablation check of all models in random order.
 
 
 ### New blood: wikipedia
@@ -110,10 +145,4 @@ bias in data - how to handle
     all words have a POV
 
 scale up data: wikipedia corpus
-
-limitations in training time
-
-profiling
-
-optimization
 

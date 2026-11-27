@@ -2,7 +2,7 @@
 <html>
 
   <script type="text/javascript">var blog_title = "Version 62t: Combining models with different tokenizers";</script>
-  <script type="text/javascript">var publication_date = "November 25, 2026";</script>
+  <script type="text/javascript">var publication_date = "November 27, 2026";</script>
   <head>
     <link rel="icon" href="images/ml_logo.png">
     <meta charset='utf-8'>
@@ -188,6 +188,50 @@ to do this, I need to reduce them to a shared representation of the text.
 I need each model to flag its detected errors based on their character
 locations within the text, rather than the token number.
 </p>
+
+<table>
+  <thead>
+    <tr>
+      <th>version</th>
+      <th>alphabet sizes</th>
+      <th>overall</th>
+
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>062</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>200, 500</td>
+      <td><br>0.52<br>0.23<br><strong>0.29</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>063</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>200, 500, 1k</td>
+      <td><br>0.48<br>0.33<br><strong>0.37</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>064</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>200, 500, 1k, 2k</td>
+      <td><br>0.49<br>0.42<br><strong>0.44</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>065</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>200, 500, 1k, 2k, 5k</td>
+      <td><br>0.49<br>0.47<br><strong>0.48</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>066</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>200, 500, 1k, 2k, 5k, 10k</td>
+      <td><br>0.50<br>0.52<br><strong>0.52</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>067</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>200, 500, 1k, 2k, 5k, 10k, 20k</td>
+      <td><br>0.40<br>0.59<br><strong>0.51</strong></td>
+    </tr>
+ </tbody>
+</table>
+
 
 <h2><a id="Visualizing-a-model's-results-in-the-text"></a><a href="#Visualizing-a-model's-results-in-the-text">Visualizing a model's results in the text</a></h2>
 
