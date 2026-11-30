@@ -95,54 +95,156 @@ declaring that this approach has moved from "quirky idea" staus to
 
 ## Combining other tokenizers
 
+In a fantastic stroke of good fortune, I checked and discovered that all of
+the different tokenzer variants we've been working with keep the token
+size consistent, so when those tokens get concatenated, they form a string
+with exactly as many characters as the original text. This is great!
+It means that we won't have to do any special registration or shifting
+to get the outputs from these tokenizers to line up with each other,
+and they are ready to be calcualted and combined.
 
-## Visualizing a model's results in the text
+I started with the byte-pair encoding tokenizer. Here are the the paired
+forward/backward models at each alphabet size.
 
+| version | alphabet size | overall |
+| -------- | -------- | -------- |
+| &nbsp; &nbsp; **069**<br>precision<br>  recall<br>  f-score | 20k | <br>0.63<br>0.33<br>**0.40** |
+| &nbsp; &nbsp; **049**<br>precision<br>  recall<br>  f-score | 10k | <br>0.52<br>0.38<br>**0.42** |
+| &nbsp; &nbsp; **070**<br>precision<br>  recall<br>  f-score | 5k | <br>0.53<br>0.38<br>**0.42** |
+| &nbsp; &nbsp; **071**<br>precision<br>  recall<br>  f-score | 2k | <br>0.58<br>0.32<br>**0.38** |
+| &nbsp; &nbsp; **072**<br>precision<br>  recall<br>  f-score | 1k | <br>0.69<br>0.19<br>**0.25** |
+| &nbsp; &nbsp; **073**<br>precision<br>  recall<br>  f-score | 500 | <br>0.70<br>0.17<br>**0.22** |
+| &nbsp; &nbsp; **074**<br>precision<br>  recall<br>  f-score | 200 | <br>0.58<br>0.16<br>**0.21** |
 
-https://stackoverflow.com/questions/4842424/list-of-ansi-color-escape-sequences
+The precision of BPE tokenizers is adequate (&gt;0.5) or exceptional (&gt;0.6) at every
+alphabet size, which means all of these can be folded into a proofreader.
+Combining them one by one shows how they build on each other.
 
-https://en.wikipedia.org/wiki/ANSI_escape_code
+| version | alphabet sizes | overall |
+| -------- | -------- | -------- |
+| &nbsp; &nbsp; **075**<br>precision<br>  recall<br>  f-score | 200, 500  | <br>0.59<br>0.24<br>**0.30** |
+| &nbsp; &nbsp; **076**<br>precision<br>  recall<br>  f-score | 200, 500, 1k  | <br>0.59<br>0.30<br>**0.36** |
+| &nbsp; &nbsp; **077**<br>precision<br>  recall<br>  f-score | 200, 500, 1k, 2k  | <br>0.53<br>0.40<br>**0.44** |
+| &nbsp; &nbsp; **078**<br>precision<br>  recall<br>  f-score | 200, 500, 1k, 2k, 5k  | <br>0.50<br>0.52<br>**0.51** |
+| &nbsp; &nbsp; **079**<br>precision<br>  recall<br>  f-score | 200, 500, 1k, 2k, 5k, 10k  | <br>0.46<br>0.58<br>**0.53** |
+| &nbsp; &nbsp; **080**<br>precision<br>  recall<br>  f-score | 200, 500, 1k, 2k, 5k, 10k, 20k  | <br>0.45<br>0.62<br>**0.55** |
 
+This progression behaves mostly as expected. Recall increases with every
+new model added to the ensemble. However, the precision doesn't follow
+the rule of thumb we've been working with so far. The final precision of
+0.45 is noticeably lower than the precision of any of the individual models.
 
-exploring false positives and negatives
+This destructive effect on precision during combination hasn't been
+observed quite so clearly before. It appears to be due to the fact that
+some models in the ensemble have similar sets of true positives, but
+less-overlapping sets of false positives. When this happens, the recall
+may go up slightly, but the precision can drop by quite a bit. This
+behavior means that we can no longer assume that precision will
+hover near the lesser of the two. It can drop well below either.
 
+## Combining Identity and BPE tokenizers
 
+Now that the multiple alphabet sizes of separate tokenizer types
+have been combined, we can experiment with combining them further,
+mixing tokenizer types. To combat precision degradation, only tokenizer
+pairs with precision &gt;0.55 were kept for the ensemble.
+This means that the 10k alphabet tokenizer was dropped from the BPE
+collection, and the only identity tokenizers kept were the 5k and 10k
+alphabet sizes.
 
-always hungry for more data. temptation to get sloppy is strong.
+| version | tokenizers | overall |
+| -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- |
+| &nbsp; &nbsp; **084**<br>precision<br>  recall<br>  f-score | identity: 5k, 10k  | <br>0.59<br>0.41<br>**0.45** |
+| &nbsp; &nbsp; **085**<br>precision<br>  recall<br>  f-score | BPE: 200, 500, 1k, 2k, 20k | <br>0.55<br>0.55<br>**0.55** |
+| &nbsp; &nbsp; **086**<br>precision<br>  recall<br>  f-score | | <br>0.52<br>0.63<br>**0.59** |
 
+The precision of the resulting ensemble was 0.52, less than the 0.59 and
+0.55 of either tokenizer type, but still over the target of 0.5.
+And the recall was a 0.63, a healthy combination of 0.41 and 0.55 of the
+two tokenizer types. The F-score was a best yet of 0.59. Almost 0.6!
+This is really getting somewhere.
 
-## Test data
+## Breaking the score down by error type
 
-Human labeling. Every flagged error is a chance to learn a true positive
-or a false positive.
+The high score gets even more interesting when separated out into its
+separate categories.
 
-new text
+| version | capitalization | extra words | grammar | missing words | punctuation | spelling | overall |
+| -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- |
+| &nbsp; &nbsp; **086**<br>precision<br>  recall<br>  f-score | <br>0.48<br>0.62<br>0.57 | <br>0.78<br>0.84<br>0.82 | <br>0.20<br>0.44<br>0.32 | <br>0.63<br>0.58<br>0.60 | <br>0.46<br>0.50<br>0.49 | <br>0.58<br>0.78<br>0.70 | <br>0.52<br>0.63<br>**0.59** |
 
-## Mapping other tokenizers back on to original character positions
+A few aspects are striking. Most notable is that grammar precision is
+abysmal at 0.2. Out of every 5 errors reported in the grammar evals,
+only one is real. This may reflect the fact that grammatical word selection
+often depends on words that are far removed and on abstract notions, such
+as singular/plural an past/present/future. These would be naturally
+challenging for a first-order Markov model that focus on a snall neighborhood.
 
-## Combining other tokenizers
+Another thing that pops out is that spelling and extra words both have
+relatively high recall, in the neighbhorhood of 0.8. These are both
+types of errors that can be detected locally, without knowing much
+about the words that come before or after.
 
-## UI and explicit feedback
+There is an implicit assumption in the eval and tuning data at the moment,
+that each of these six error types occurs roughly equally and are of equal
+concern. This is almost certainly inaccurate. This balance can vary
+considerably, depending on the text being scanned and the intent of the user,
+but it is a reasonble starting place for a general purpose evaluation.
 
-## Learning from explicit labels
+## A fork in the road: Traditional machine learning vs. Artisanal
 
-## Ongoing learning
+This is a great time to stop and find ourselves on the map and figure out
+where we want to go from here. We've learned some really useful tricks
+and come out with not-ridiculous baseline proofreading model. There are a
+couple of ways to take the project from here.
 
-## programmatic model ensembling
+On the right fork is the traditional machine learning approach: scale
+up, optimize, and generate variants. Namely:
 
-Agglomeration of all eligible models (prec > 0.48)
+### Train on more data
 
-Ablation check of all models in random order.
+The Project Gutenberg data set that proofreader's models
+are tuned on is pathetically small compared to corpuses used to train
+commercial LLMs.
 
+### Generate more models
 
-### New blood: wikipedia
+We've only scratched the surface of first-order Markov model variants
+that could be included in the ensemble. And while we briefly experimented
+with second-order models, that is another avenue to go back to and
+explore. (In fact second-order Markov models with large and
+variable skips is a very rough approximation of how transformers work,
+the engine behind LLMs.)
 
+With the benefit of a narrow field of application, we could also pursue
+domain specific models and features, like incorporating part-of-speech
+taggers and rule-based grammar checkers.
 
-bias in data - how to handle
-    racism
-    political views
-    hate speech
-    all words have a POV
+### Optimize ensemble contruction
 
-scale up data: wikipedia corpus
+The proofreader ensemble performance is quite sensitive to which models
+are included, and each permutation produces a somewhat unpredictable overall
+performance. Solving this problem perfectly is capital-H hard, but solving it
+pretty OK is something that we could dive into. Heuristics, like greedy
+agglomerative (adding in new models one at a time) or ablative (removing
+models one at a time) ensemble construction could juice more performance
+out of a set of models, once it gets too big to try every possible
+combination.
 
+### Scale up compute
+
+Of course, most of these options would require using more computational
+power, maybe millions of times more. They would also end up needing
+more sophisticated ML operations tools, automated training
+and deployment workflows, the involvement of vendors to support these,
+and a large bag of cash. 
+
+## or...
+
+The left fork is the artisanal approach, in this case, keeping the
+model small and manageable so that it can stay nimble and adapt to the
+human who is using it. An artisanal model, living on someone's personal
+computer, is free to adapt wholly to that user, without having to worry
+about being all things to all people.
+
+This is where we'll start heading in the next post.

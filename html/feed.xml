@@ -7,6 +7,579 @@
 
   <item>
     <title>
+    Artisanal Learning Models, Version 62-tuned: Combining Models with Different Tokenizers
+    </title>
+    <link>
+    https://brandonrohrer.org/alms_mixed_tokenizers.html
+    </link>
+    <pubDate>
+    Sun, 29 Nov 2026 04:36:00 EDT
+    </pubDate>
+    <guid>
+    https://brandonrohrer.org/alms_mixed_tokenizers.html
+    </guid>
+    <description><![CDATA[
+
+
+<p>
+Continuing with the discipline of investing in hand-labeled evaluation data,
+I doubled the amount of tuning data examples available in each of the
+six error categories. The base text for the new batch is Isaac Asimov's
+novel <a href="https://en.wikipedia.org/wiki/Second_Foundation">Second Foundation</a>,
+the third of the Foundation Trilogy, pulled from
+<a href="https://archive.org/stream/AsimovTheFoundation/Asimov_the_foundation_djvu.txt">archive.org</a>.
+</p>
+
+<p>
+I re-ran tuning using the new double-sized tuning data to check whether it
+changed the performance. The original tuning data was all based on
+Frankenstein, perhaps the earliest
+example of full-fledged science fiction, and the language and punctuation
+in it is archaic in places. Asimov wrote mid-20th century in a style
+that is closer to what would be expected in a modern high school English
+class.
+</p>
+
+<p>
+Here's the head-to-head overall performance, across alphabet size
+of tokenizers
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>version</th>
+      <th>alphabet</th>
+      <th>old tuning data</th>
+      <th>expanded tuning data</th>
+
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>046</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>20k</td>
+      <td><br>0.48<br>0.39<br><strong>0.41</strong></td>
+      <td><br>0.42<br>0.42<br><strong>0.42</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>022</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>10k</td>
+      <td><br>0.55<br>0.39<br><strong>0.43</strong></td>
+      <td><br>0.65<br>0.29<br><strong>0.36</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>025</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>5k</td>
+      <td><br>0.47<br>0.38<br><strong>0.40</strong></td>
+      <td><br>0.66<br>0.21<br><strong>0.28</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>028</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>2k</td>
+      <td><br>0.42<br>0.38<br><strong>0.39</strong></td>
+      <td><br>0.59<br>0.29<br><strong>0.35</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>019</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>1k</td>
+      <td><br>0.50<br>0.27<br><strong>0.32</strong></td>
+      <td><br>0.50<br>0.27<br><strong>0.32</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>031</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>500</td>
+      <td><br>0.33<br>0.32<br><strong>0.33</strong></td>
+      <td><br>0.51<br>0.20<br><strong>0.25</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>034</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>200</td>
+      <td><br>0.34<br>0.20<br><strong>0.23</strong></td>
+      <td><br>0.47<br>0.12<br><strong>0.16</strong></td>
+    </tr>
+ </tbody>
+</table>
+
+
+<p>
+The F-scores are flat or down in every case, so that is disappointing
+at first glance. But a closer look shows that precision is up in the majority
+of cases, sometimes by quite a bit. This is the big win here.
+Precision is the more valuable metric in these component models.
+Recall (and F-score) can go up by combining different models, but
+precision sets the ceiling.
+</p>
+
+<p>
+Compared across tokenizer settings at the 10k alphabet size, there
+is a similar pattern.
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>version</th>
+      <th>tokenizer</th>
+      <th>old tuning data</th>
+      <th>expanded tuning data</th>
+
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>022</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>no normalization</td>
+      <td><br>0.55<br>0.39<br><strong>0.43</strong></td>
+      <td><br>0.65<br>0.29<br><strong>0.36</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>049</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>byte-pair encoding (BPE)</td>
+      <td><br>0.60<br>0.39<br><strong>0.44</strong></td>
+      <td><br>0.54<br>0.42<br><strong>0.45</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>052</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>split by whitespace</td>
+      <td><br>0.53<br>0.32<br><strong>0.37</strong></td>
+      <td><br>0.60<br>0.23<br><strong>0.29</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>055</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>NFKC normalization</td>
+      <td><br>0.59<br>0.40<br><strong>0.45</strong></td>
+      <td><br>0.54<br>0.41<br><strong>0.44</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>058</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>NFKC + case folding</td>
+      <td><br>0.38<br>0.38<br><strong>0.38</strong></td>
+      <td><br>0.57<br>0.24<br><strong>0.30</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>061</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>NFKC + BPE</td>
+      <td><br>0.55<br>0.45<br><strong>0.48</strong></td>
+      <td><br>0.59<br>0.35<br><strong>0.41</strong></td>
+    </tr>
+ </tbody>
+</table>
+
+
+<p>
+F-scores are flat or down, but precision goes up more often than not.
+Taken together, this builds confidence that enriching the tuning data
+set results in component models with higher precision.
+(Tentatively, there also appears to be a little bit more structure
+to the &alpha;, &beta;, and error threshold parameters, but it's still
+early to say whether the patterns there will settle into something
+stable.)
+</p>
+
+<h2><a id="Combining-models-with-different-alphabet-sizes"></a><a href="#Combining-models-with-different-alphabet-sizes">Combining models with different alphabet sizes</a></h2>
+
+<p>
+The strong collection of performance numbers, especially precision,
+across the combined forward/backward models at so many different vocabulary
+sizes suggests that there is a big performance jump to be had if I can
+combine models that use tokenizers with different vocabularies. In order
+to do this, I need to reduce them to a shared representation of the text.
+I need each model to flag its detected errors based on their character
+locations within the text, rather than the token number.
+</p>
+
+<p>
+After making this change to the innards of the proofreader (and writing
+some tests to catch all my bugs), I was able to verify that the results
+in the previous tables are unchanged. This made the combination of
+models with different alphabet size tokenizers straightforward.
+I started with the smallest and worked up, adding one at a time.
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>version</th>
+      <th>alphabet sizes</th>
+      <th>overall</th>
+
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>062</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>200, 500</td>
+      <td><br>0.52<br>0.23<br><strong>0.29</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>063</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>200, 500, 1k</td>
+      <td><br>0.48<br>0.33<br><strong>0.37</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>064</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>200, 500, 1k, 2k</td>
+      <td><br>0.49<br>0.42<br><strong>0.44</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>065</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>200, 500, 1k, 2k, 5k</td>
+      <td><br>0.49<br>0.47<br><strong>0.48</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>066</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>200, 500, 1k, 2k, 5k, 10k</td>
+      <td><br>0.50<br>0.52<br><strong>0.52</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>067</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>200, 500, 1k, 2k, 5k, 10k, 20k</td>
+      <td><br>0.40<br>0.59<br><strong>0.51</strong></td>
+    </tr>
+ </tbody>
+</table>
+
+
+<p>
+As expected, precision acted roughly as a ceiling. I added in the models
+with the lowest precision last (20k alphabet), and they predictably
+drug the overall precision down with them. Recall, however, only continued
+to climb. Adding each new model pair bumped recall appreciably, suggesting
+that each model helps catch blind spots in the others.
+</p>
+
+<p>
+It's also worth celebrating that, for the first time here, we've achieved
+an F-score over one-half! While there is still a way to go, I'm comfortable
+declaring that this approach has moved from "quirky idea" staus to
+"clunky prototype".
+</p>
+
+<h2><a id="Combining-other-tokenizers"></a><a href="#Combining-other-tokenizers">Combining other tokenizers</a></h2>
+
+<p>
+In a fantastic stroke of good fortune, I checked and discovered that all of
+the different tokenzer variants we've been working with keep the token
+size consistent, so when those tokens get concatenated, they form a string
+with exactly as many characters as the original text. This is great!
+It means that we won't have to do any special registration or shifting
+to get the outputs from these tokenizers to line up with each other,
+and they are ready to be calcualted and combined.
+</p>
+
+<p>
+I started with the byte-pair encoding tokenizer. Here are the the paired
+forward/backward models at each alphabet size.
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>version</th>
+      <th>alphabet size</th>
+      <th>overall</th>
+
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>069</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>20k</td>
+      <td><br>0.63<br>0.33<br><strong>0.40</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>049</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>10k</td>
+      <td><br>0.52<br>0.38<br><strong>0.42</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>070</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>5k</td>
+      <td><br>0.53<br>0.38<br><strong>0.42</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>071</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>2k</td>
+      <td><br>0.58<br>0.32<br><strong>0.38</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>072</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>1k</td>
+      <td><br>0.69<br>0.19<br><strong>0.25</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>073</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>500</td>
+      <td><br>0.70<br>0.17<br><strong>0.22</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>074</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>200</td>
+      <td><br>0.58<br>0.16<br><strong>0.21</strong></td>
+    </tr>
+ </tbody>
+</table>
+
+
+<p>
+The precision of BPE tokenizers is adequate (&gt;0.5) or exceptional (&gt;0.6) at every
+alphabet size, which means all of these can be folded into a proofreader.
+Combining them one by one shows how they build on each other.
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>version</th>
+      <th>alphabet sizes</th>
+      <th>overall</th>
+
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>075</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>200, 500</td>
+      <td><br>0.59<br>0.24<br><strong>0.30</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>076</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>200, 500, 1k</td>
+      <td><br>0.59<br>0.30<br><strong>0.36</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>077</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>200, 500, 1k, 2k</td>
+      <td><br>0.53<br>0.40<br><strong>0.44</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>078</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>200, 500, 1k, 2k, 5k</td>
+      <td><br>0.50<br>0.52<br><strong>0.51</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>079</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>200, 500, 1k, 2k, 5k, 10k</td>
+      <td><br>0.46<br>0.58<br><strong>0.53</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>080</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>200, 500, 1k, 2k, 5k, 10k, 20k</td>
+      <td><br>0.45<br>0.62<br><strong>0.55</strong></td>
+    </tr>
+ </tbody>
+</table>
+
+
+<p>
+This progression behaves mostly as expected. Recall increases with every
+new model added to the ensemble. However, the precision doesn't follow
+the rule of thumb we've been working with so far. The final precision of
+0.45 is noticeably lower than the precision of any of the individual models.
+</p>
+
+<p>
+This destructive effect on precision during combination hasn't been
+observed quite so clearly before. It appears to be due to the fact that
+some models in the ensemble have similar sets of true positives, but
+less-overlapping sets of false positives. When this happens, the recall
+may go up slightly, but the precision can drop by quite a bit. This
+behavior means that we can no longer assume that precision will
+hover near the lesser of the two. It can drop well below either.
+</p>
+
+<h2><a id="Combining-Identity-and-BPE-tokenizers"></a><a href="#Combining-Identity-and-BPE-tokenizers">Combining Identity and BPE tokenizers</a></h2>
+
+<p>
+Now that the multiple alphabet sizes of separate tokenizer types
+have been combined, we can experiment with combining them further,
+mixing tokenizer types. To combat precision degradation, only tokenizer
+pairs with precision &gt;0.55 were kept for the ensemble.
+This means that the 10k alphabet tokenizer was dropped from the BPE
+collection, and the only identity tokenizers kept were the 5k and 10k
+alphabet sizes.
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>version</th>
+      <th>tokenizers</th>
+      <th>overall</th>
+
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>084</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>identity: 5k, 10k</td>
+      <td><br>0.59<br>0.41<br><strong>0.45</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>085</strong><br>precision<br>  recall<br>  f-score</td>
+      <td>BPE: 200, 500, 1k, 2k, 20k</td>
+      <td><br>0.55<br>0.55<br><strong>0.55</strong></td>
+    </tr>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>086</strong><br>precision<br>  recall<br>  f-score</td>
+      <td></td>
+      <td><br>0.52<br>0.63<br><strong>0.59</strong></td>
+    </tr>
+ </tbody>
+</table>
+
+
+<p>
+The precision of the resulting ensemble was 0.52, less than the 0.59 and
+0.55 of either tokenizer type, but still over the target of 0.5.
+And the recall was a 0.63, a healthy combination of 0.41 and 0.55 of the
+two tokenizer types. The F-score was a best yet of 0.59. Almost 0.6!
+This is really getting somewhere.
+</p>
+
+<h2><a id="Breaking-the-score-down-by-error-type"></a><a href="#Breaking-the-score-down-by-error-type">Breaking the score down by error type</a></h2>
+
+<p>
+The high score gets even more interesting when separated out into its
+separate categories.
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>version</th>
+      <th>capitalization</th>
+      <th>extra words</th>
+      <th>grammar</th>
+      <th>missing words</th>
+      <th>punctuation</th>
+      <th>spelling</th>
+      <th>overall</th>
+
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>&nbsp; &nbsp; <strong>086</strong><br>precision<br>  recall<br>  f-score</td>
+      <td><br>0.48<br>0.62<br>0.57</td>
+      <td><br>0.78<br>0.84<br>0.82</td>
+      <td><br>0.20<br>0.44<br>0.32</td>
+      <td><br>0.63<br>0.58<br>0.60</td>
+      <td><br>0.46<br>0.50<br>0.49</td>
+      <td><br>0.58<br>0.78<br>0.70</td>
+      <td><br>0.52<br>0.63<br><strong>0.59</strong></td>
+    </tr>
+ </tbody>
+</table>
+
+
+<p>
+A few aspects are striking. Most notable is that grammar precision is
+abysmal at 0.2. Out of every 5 errors reported in the grammar evals,
+only one is real. This may reflect the fact that grammatical word selection
+often depends on words that are far removed and on abstract notions, such
+as singular/plural an past/present/future. These would be naturally
+challenging for a first-order Markov model that focus on a snall neighborhood.
+</p>
+
+<p>
+Another thing that pops out is that spelling and extra words both have
+relatively high recall, in the neighbhorhood of 0.8. These are both
+types of errors that can be detected locally, without knowing much
+about the words that come before or after.
+</p>
+
+<p>
+There is an implicit assumption in the eval and tuning data at the moment,
+that each of these six error types occurs roughly equally and are of equal
+concern. This is almost certainly inaccurate. This balance can vary
+considerably, depending on the text being scanned and the intent of the user,
+but it is a reasonble starting place for a general purpose evaluation.
+</p>
+
+<h2><a id="A-fork-in-the-road:-Traditional-machine-learning-vs.-Artisanal"></a><a href="#A-fork-in-the-road:-Traditional-machine-learning-vs.-Artisanal">A fork in the road: Traditional machine learning vs. Artisanal</a></h2>
+
+<p>
+This is a great time to stop and find ourselves on the map and figure out
+where we want to go from here. We've learned some really useful tricks
+and come out with not-ridiculous baseline proofreading model. There are a
+couple of ways to take the project from here.
+</p>
+
+<p>
+On the right fork is the traditional machine learning approach: scale
+up, optimize, and generate variants. Namely:
+</p>
+
+<h3><a id="Train-on-more-data"></a><a href="#Train-on-more-data">Train on more data</a></h3>
+
+<p>
+The Project Gutenberg data set that proofreader's models
+are tuned on is pathetically small compared to corpuses used to train
+commercial LLMs.
+</p>
+
+<h3><a id="Generate-more-models"></a><a href="#Generate-more-models">Generate more models</a></h3>
+
+<p>
+We've only scratched the surface of first-order Markov model variants
+that could be included in the ensemble. And while we briefly experimented
+with second-order models, that is another avenue to go back to and
+explore. (In fact second-order Markov models with large and
+variable skips is a very rough approximation of how transformers work,
+the engine behind LLMs.)
+</p>
+
+<p>
+With the benefit of a narrow field of application, we could also pursue
+domain specific models and features, like incorporating part-of-speech
+taggers and rule-based grammar checkers.
+</p>
+
+<h3><a id="Optimize-ensemble-contruction"></a><a href="#Optimize-ensemble-contruction">Optimize ensemble contruction</a></h3>
+
+<p>
+The proofreader ensemble performance is quite sensitive to which models
+are included, and each permutation produces a somewhat unpredictable overall
+performance. Solving this problem perfectly is capital-H hard, but solving it
+pretty OK is something that we could dive into. Heuristics, like greedy
+agglomerative (adding in new models one at a time) or ablative (removing
+models one at a time) ensemble construction could juice more performance
+out of a set of models, once it gets too big to try every possible
+combination.
+</p>
+
+<h3><a id="Scale-up-compute"></a><a href="#Scale-up-compute">Scale up compute</a></h3>
+
+<p>
+Of course, most of these options would require using more computational
+power, maybe millions of times more. They would also end up needing
+more sophisticated ML operations tools, automated training
+and deployment workflows, the involvement of vendors to support these,
+and a large bag of cash.
+</p>
+
+<h2><a id="or..."></a><a href="#or...">or...</a></h2>
+
+<p>
+The left fork is the artisanal approach, in this case, keeping the
+model small and manageable so that it can stay nimble and adapt to the
+human who is using it. An artisanal model, living on someone's personal
+computer, is free to adapt wholly to that user, without having to worry
+about being all things to all people.
+</p>
+
+<p>
+This is where we'll start heading in the next post.
+</p>
+
+    ]]></description>
+  </item>
+
+
+  <item>
+    <title>
     Artisanal Learning Models, Version 1-tuned: Getting models to work together, Part 2
     </title>
     <link>
@@ -19,8 +592,6 @@
     https://brandonrohrer.org/alms_blended2.html
     </guid>
     <description><![CDATA[
-
-
 
 <p>
 I ended the <a href="alms_blended.html">last installation</a> with the development

@@ -203,7 +203,7 @@ em {
 }
 
 strong {
-  font-weight: bold;
+  font-weight: 700;
 }
 
 img {
@@ -354,7 +354,8 @@ table {
  }
 
 th {
-  font-family: 'Local_interest', 'Lucida Grande', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: 'LocalInterest', 'Lucida Grande', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 14pt;
   padding: 10px;
   border: 1px solid;
   background: #212e53;
